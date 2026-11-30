@@ -4,6 +4,12 @@ Este arquivo registra o que saiu ou mudou na reorganização do monorepo, com da
 
 A reorganização acontece em fases numeradas: 1 (saúde dos painéis e raiz Docker), 2 (higiene e open source), 3 (núcleo, megasena e troca do contexto de build), 4 (ML no núcleo e quina), 5 (dia-de-sorte e super-sete) e 6 (lotofacil).
 
+## 2026-11-30 — CI e arquivos de comunidade enxugados
+
+**Decisão:** um único workflow, `.github/workflows/ci.yml` (ruff + pytest nos cinco projetos), substitui `lint.yml`, `testes.yml`, `seguranca.yml` e `docker.yml`. Saíram também `dependabot.yml`, os templates de issue e PR, `.github/scripts/verificar_links.py`, `CODE_OF_CONDUCT.md` e `SECURITY.md`. As entradas abaixo que citam esses arquivos ficam como histórico.
+
+**Motivo:** o repositório é público, mas é um projeto pessoal com um único mantenedor. A estrutura de projeto comunitário (varredura semanal de segurança, Dependabot abrindo PRs, código de conduta, templates) gerava ruído e manutenção sem ninguém do outro lado. O que importava do `SECURITY.md` (variáveis `DASHBOARD_*`, painel que falha fechado) está em `docs/deploy.md`.
+
 ## 2026-10-04 — Pacote interno `loteria-nucleo` e builds com contexto raiz
 
 **Decisão:** criado `nucleo/`, com distribuição local `loteria-nucleo` e import `loteria_nucleo`. A Mega-Sena passou a descrever suas regras com `LoteriaSpec` e a usar as funções compartilhadas de combinatória e resolução de caminhos. Os cinco projetos declaram o núcleo como dependência local do monorepo. Os três Dockerfiles de painel, Compose e CI passaram a usar a raiz como contexto; `.dockerignore` exclui segredos, ambientes virtuais, bancos e dados locais.

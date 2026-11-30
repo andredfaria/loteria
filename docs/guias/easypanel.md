@@ -73,7 +73,7 @@ O mesmo build que o EasyPanel faz, rodado na raiz do repositório:
 docker build -f lotofacil/Dockerfile -t loteria-lotofacil .
 ```
 
-O `.` no final é o contexto (a raiz). O workflow de CI `docker.yml` e o `docker-compose.yml` usam essa mesma forma.
+O `.` no final é o contexto (a raiz). O `docker-compose.yml` usa essa mesma forma.
 
 ## Uso de CPU
 

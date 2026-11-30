@@ -12,8 +12,6 @@ Os projetos lotofacil, quina e megasena têm, cada um, um painel web publicado n
 
 O health check é o `HEALTHCHECK` do próprio `Dockerfile`: de 60 em 60 segundos (depois de 15 s de carência, e com limite de 5 s por tentativa), ele consulta `GET /healthz` dentro do container. A rota responde `200` com `{"status":"ok"}`, não pede login e não acessa banco nem dados. Se o seu painel de deploy pedir uma URL de health check, use `/healthz`: a `/api/status` exige login quando `DASHBOARD_PASSWORD` está definida e responderia `401`.
 
-O workflow `docker.yml` monta as três imagens com contexto raiz em todo PR que mexe nos projetos, no núcleo ou na configuração do build.
-
 > **Ação após a publicação desta fase:** em cada app no EasyPanel, defina Build Context como `/` (raiz do repositório) e Dockerfile como `lotofacil/Dockerfile`, `quina/Dockerfile` ou `megasena/Dockerfile`, conforme o app. Faça isso antes de disparar um novo deploy. Até atualizar os campos, o container publicado continua servindo, mas um novo build com a configuração antiga não encontrará `nucleo/`. O passo a passo, com os nomes exatos dos campos e como confirmar pelo log, está em [guias/easypanel.md](guias/easypanel.md).
 
 ## Volumes
@@ -32,7 +30,7 @@ As imagens rodam como `appuser` (UID e GID 1000). Um volume nomeado novo herda o
 
 ## Variáveis de ambiente
 
-Defina em *Environment Variables* de cada app. Os painéis **falham fechado**: sem `DASHBOARD_PASSWORD` nem `DASHBOARD_PUBLICO=1` o painel não inicia. A justificativa está no [SECURITY.md](../SECURITY.md).
+Defina em *Environment Variables* de cada app. Os painéis **falham fechado**: sem `DASHBOARD_PASSWORD` nem `DASHBOARD_PUBLICO=1` o painel não inicia. É deliberado: a versão anterior liberava tudo quando nenhuma senha estava definida, então o estado padrão de um deploy era o inseguro. `DASHBOARD_SKIP_AUTH_CHECK=1` existe só para a suíte de testes importar o servidor; não use em produção.
 
 | Variável | Painéis | Obrigatória | Para que serve |
 |----------|---------|-------------|----------------|

@@ -57,7 +57,6 @@ lab = [
 Homepage = "https://github.com/andredfaria/loteria"
 Source = "https://github.com/andredfaria/loteria/tree/main/lotofacil"
 Issues = "https://github.com/andredfaria/loteria/issues"
-Security = "https://github.com/andredfaria/loteria/blob/main/SECURITY.md"
 
 [project.scripts]
 lotofacil = "lotofacil.interface.cli.app:app"

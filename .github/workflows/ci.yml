@@ -1,4 +1,4 @@
-name: testes
+name: ci
 
 on:
   push:
@@ -9,6 +9,16 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+
   pytest:
     name: pytest (${{ matrix.projeto }})
     runs-on: ubuntu-latest
@@ -18,18 +28,13 @@ jobs:
         projeto: [lotofacil, quina, super-sete, dia-de-sorte, megasena]
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
-      - name: Instalar o pacote
-        run: pip install -e "./nucleo[dev]" -e "./${{ matrix.projeto }}[dev]"
-
-      - name: Rodar a suíte
-        # O painel falha fechado por design: sem esta variável o import do
-        # servidor levanta SystemExit e a coleta do pytest para. Ver SECURITY.md.
+      - run: pip install -e "./nucleo[dev]" -e "./${{ matrix.projeto }}[dev]"
+      # O painel falha fechado: sem esta variável o import do servidor levanta
+      # SystemExit e a coleta do pytest para.
+      - run: pytest ${{ matrix.projeto }}/testes -q
         env:
           DASHBOARD_SKIP_AUTH_CHECK: "1"
-        run: pytest ${{ matrix.projeto }}/testes -q

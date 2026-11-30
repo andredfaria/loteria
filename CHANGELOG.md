@@ -23,6 +23,7 @@ Este projeto segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Alterado
 
+- CI enxugada para um projeto pessoal: um único workflow `ci.yml` (ruff + pytest nos cinco projetos) substitui `lint.yml`, `testes.yml`, `seguranca.yml` e `docker.yml`.
 - Dockerfiles de lotofacil, quina e megasena limitam as threads de cálculo a 2 (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `LOKY_MAX_CPU_COUNT`, `TF_NUM_INTRAOP_THREADS`; `TF_NUM_INTEROP_THREADS=1`). Antes, `n_jobs=-1` e o TensorFlow usavam todos os núcleos do host e um treino ocupava o servidor inteiro. O `HEALTHCHECK` passou de 30 s para 60 s.
 - Os Dockerfiles dos três painéis, o Compose e a CI agora constroem a partir da raiz para incluir `nucleo/`. No EasyPanel, atualize Build Context para `/` e Dockerfile para `<projeto>/Dockerfile` antes do próximo deploy.
 - `make instalar` instala o núcleo local e o projeto selecionado no venv desse projeto.
@@ -50,6 +51,7 @@ Este projeto segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Removido
 
+- Workflows `seguranca.yml` (pip-audit, gitleaks, bandit semanal) e `docker.yml`, `dependabot.yml`, templates de issue e PR, `.github/scripts/verificar_links.py`, `CODE_OF_CONDUCT.md` e `SECURITY.md`: estrutura de projeto comunitário que não se aplica a um repositório pessoal. O conteúdo de deploy do `SECURITY.md` já estava em `docs/deploy.md`.
 - `Dockerfile`, `docker-compose.yml` e `.dockerignore` legados da raiz. Motivos em [docs/decisoes.md](docs/decisoes.md).
 - `lotofacil/docker-compose.yml` e `lotofacil/deploy.sh`. Motivos em [docs/decisoes.md](docs/decisoes.md).
 - Arquivos de ferramentas de IA saíram do git e ficam só no disco de quem os gerou (e no histórico): `lotofacil/docs/superpowers/` (27 arquivos), `quina/docs/superpowers/` (6) e `lotofacil/.superpowers/` (6). `**/docs/superpowers/` e `**/.superpowers/` passam a ser ignorados em qualquer nível. Motivos em [docs/decisoes.md](docs/decisoes.md).

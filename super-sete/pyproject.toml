@@ -38,7 +38,6 @@ dev = [
 Homepage = "https://github.com/andredfaria/loteria"
 Source = "https://github.com/andredfaria/loteria/tree/main/super-sete"
 Issues = "https://github.com/andredfaria/loteria/issues"
-Security = "https://github.com/andredfaria/loteria/blob/main/SECURITY.md"
 
 [project.scripts]
 supersete = "supersete.interface.cli.app:app"

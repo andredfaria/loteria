@@ -33,7 +33,7 @@ make lint                                    # o mesmo `ruff check .` da CI
 
 Para outro projeto, troque o valor de `P` pela pasta dele (`lotofacil`, `quina`, `megasena`, `dia-de-sorte` ou `super-sete`). A CLI fica em `<projeto>/venv/bin/<cli>`, e `<cli>` é o nome do pacote, que nem sempre é o da pasta: `lotofacil`, `quina`, `megasena`, `diadesorte` (pasta `dia-de-sorte`) e `supersete` (pasta `super-sete`). Por exemplo, `dia-de-sorte/venv/bin/diadesorte dados atualizar`. Com o venv ativado (`source <projeto>/venv/bin/activate`), basta digitar o nome da CLI.
 
-Sem `P`, o `make testar` roda os cinco. O `make lint` precisa do `ruff` instalado (`pip install ruff`). `make ajuda` lista todos os alvos. Além do `ruff check .`, a CI roda `python3 .github/scripts/verificar_links.py` (links relativos nos `.md`) e confere que nenhum arquivo versionado tem acento, espaço ou `:` no nome; o `make lint` não faz essas duas checagens.
+Sem `P`, o `make testar` roda os cinco. O `make lint` precisa do `ruff` instalado (`pip install ruff`). `make ajuda` lista todos os alvos.
 
 ---
 
@@ -48,11 +48,11 @@ loteria/
 ├── dia-de-sorte/         # coleta, CLI e ML
 ├── super-sete/           # coleta e CLI
 ├── docs/                 # documentação que vale para mais de um projeto
-├── .github/              # CI (testes, lint, segurança, docker), templates e Dependabot
+├── .github/              # CI (ruff + pytest)
 ├── docker-compose.yml    # sobe os painéis de lotofacil, quina e megasena localmente
 ├── Makefile              # instalar, testar, lint e docker
 ├── ruff.toml             # configuração de lint compartilhada
-└── CHANGELOG.md  CONTRIBUTING.md  CODE_OF_CONDUCT.md  SECURITY.md  LICENSE
+└── CHANGELOG.md  CONTRIBUTING.md  LICENSE
 ```
 
 Dentro de cada projeto, o código fica em `src/<pacote>/`, os testes em `testes/` e a configuração em `pyproject.toml`. Os três painéis também têm `Dockerfile` e `entrypoint.sh`. A documentação está indexada em [docs/README.md](docs/README.md).
@@ -81,10 +81,8 @@ A configuração do EasyPanel, os volumes, as variáveis de ambiente e o passo a
 
 ---
 
-## Contribuir, segurança e licença
+## Contribuir e licença
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): os princípios do projeto, como montar o ambiente e o que fazer antes de abrir um PR.
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): como esperamos que a comunidade se comporte.
-- [SECURITY.md](SECURITY.md): como reportar uma vulnerabilidade e como implantar com segurança.
+- [CONTRIBUTING.md](CONTRIBUTING.md): os princípios do projeto, como montar o ambiente e as regras do projeto.
 - [CHANGELOG.md](CHANGELOG.md): o que mudou.
 - Licença MIT — veja [LICENSE](LICENSE).

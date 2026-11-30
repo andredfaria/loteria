@@ -45,7 +45,6 @@ ml = [
 Homepage = "https://github.com/andredfaria/loteria"
 Source = "https://github.com/andredfaria/loteria/tree/main/dia-de-sorte"
 Issues = "https://github.com/andredfaria/loteria/issues"
-Security = "https://github.com/andredfaria/loteria/blob/main/SECURITY.md"
 
 [project.scripts]
 diadesorte = "diadesorte.interface.cli.app:app"
